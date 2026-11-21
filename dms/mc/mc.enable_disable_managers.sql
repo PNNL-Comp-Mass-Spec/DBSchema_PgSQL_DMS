@@ -1,21 +1,24 @@
 --
--- Name: enable_disable_managers(boolean, integer, text, boolean, boolean, refcursor, text, text); Type: PROCEDURE; Schema: mc; Owner: d3l243
+-- Name: enable_disable_managers(boolean, integer, text, text, boolean, boolean, refcursor, text, text); Type: PROCEDURE; Schema: mc; Owner: d3l243
 --
 
-CREATE OR REPLACE PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer DEFAULT 11, IN _managernamelist text DEFAULT ''::text, IN _infoonly boolean DEFAULT false, IN _includedisabled boolean DEFAULT false, INOUT _results refcursor DEFAULT '_results'::refcursor, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
+CREATE OR REPLACE PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer DEFAULT 11, IN _managernamelist text DEFAULT ''::text, IN _disabledcomment text DEFAULT ''::text, IN _infoonly boolean DEFAULT false, IN _includedisabled boolean DEFAULT false, INOUT _results refcursor DEFAULT '_results'::refcursor, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
     LANGUAGE plpgsql
     AS $$
 /****************************************************
 **
 **  Desc:
 **      Enable or disable all managers of the given type
+**      If _disabledComment has a value and _enable is true, only managers with the text in _disabledComment will be enabled
 **
 **  Arguments:
 **    _enable           False to disable, true to enable
-**    _managerTypeID    Defined in table T_MgrTypes.  8=Space, 9=DataImport, 11=Analysis Tool Manager, 15=CaptureTaskManager
-**    _managerNameList  Required when _enable is true.  Only managers specified here will be enabled, though you can use 'All' to enable All managers.
+**    _managerTypeID    Defined in table T_MgrTypes: 8=Space, 9=DataImport, 11=Analysis Tool Manager, 15=CaptureTaskManager; defaults to 11
+**                      Use 0 to enable/disable all managers for all manager types (with t_mgr_types.mgr_type_active > 0)
+**    _managerNameList  If defined, only managers specified here will be enabled or disabled; required when _enable is true
+**                      Supports the % wildcard; also supports 'All'
 **                      When _enable is false, if this parameter is blank (or 'All'), all managers of the given type will be disabled
-**                      Supports the % wildcard
+**    _disabledComment  Comment to add to the manager when disabling managers; comment will be removed when enabling managers
 **    _infoOnly         When true, show the managers that would be updated
 **    _includeDisabled  By default, this procedure skips managers with control_from_website = 0 in t_mgrs; set _includeDisabled to true to also include them
 **    _results          Cursor for obtaining results
@@ -26,12 +29,15 @@ CREATE OR REPLACE PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _m
 **
 **      BEGIN;
 **          CALL mc.enable_disable_managers(
-**              _enable          => true,
+**              _enable          => false,
 **              _managerTypeID   => 11,
-**              _managerNameList => 'Pub-80%',
+**              _managerNameList => 'Pub-60%',
+**              _disabledComment => 'Disabled for svc-dms password update',
 **              _infoOnly        => true,
-**              _includeDisabled => false
+**              _includeDisabled => false,
+**              _results => _results
 **          );
+**
 **          FETCH ALL FROM _results;
 **      END;
 **
@@ -67,6 +73,7 @@ CREATE OR REPLACE PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _m
 **          09/11/2023 mem - Adjust capitalization of keywords
 **          09/14/2023 mem - Trim leading and trailing whitespace from procedure arguments
 **          01/04/2024 mem - Check for empty strings instead of using char_length()
+**          11/20/2026 mem - Added _disabledComment
 **
 *****************************************************/
 DECLARE
@@ -99,6 +106,7 @@ BEGIN
     -----------------------------------------------
 
     _managerNameList := Trim(Coalesce(_managerNameList, ''));
+    _disabledComment := Trim(Coalesce(_disabledComment, ''));
     _infoOnly        := Coalesce(_infoOnly, false);
     _includeDisabled := Coalesce(_includeDisabled, false);
 
@@ -149,7 +157,8 @@ BEGIN
     -----------------------------------------------
 
     CREATE TEMP TABLE Tmp_ManagerList (
-        manager_name citext NOT NULL
+        manager_name citext NOT NULL,
+        comment citext NULL
     );
 
     If _managerNameList <> '' And _managerNameList::citext <> 'All' Then
@@ -186,11 +195,15 @@ BEGIN
                                                  M.mgr_type_id = _managerTypeID
                                        WHERE M.control_from_website > 0);
         End If;
+
+        UPDATE Tmp_ManagerList
+        SET comment = M.comment
+        FROM mc.t_mgrs M
+        WHERE Tmp_ManagerList.manager_name = M.mgr_name;
     Else
         -- Populate Tmp_ManagerList with all managers in mc.t_mgrs (of type _managerTypeID)
-
-        INSERT INTO Tmp_ManagerList (manager_name)
-        SELECT mgr_name
+        INSERT INTO Tmp_ManagerList (manager_name, comment)
+        SELECT mgr_name, comment
         FROM mc.t_mgrs
         WHERE mgr_type_id = _managerTypeID AND
               (control_from_website > 0 OR _includeDisabled);
@@ -205,8 +218,21 @@ BEGIN
         _activeStateDescription := 'Inactive';
     End If;
 
-    -- Count the number of managers that need to be updated
+    If _enable And _disabledComment <> '' Then
+        -- Only enable managers that have _disabledComment
+        DELETE FROM Tmp_ManagerList
+        WHERE NOT Coalesce(comment, '') LIKE '%' || _disabledComment || '%';
+        --
+        GET DIAGNOSTICS _deleteCount = ROW_COUNT;
 
+        If _deleteCount > 0 Then
+            _message := format('Ignoring %s managers that do not have "%s" in the manager comment', _deleteCount, _disabledComment);
+            RAISE INFO '%', _message;
+            _message := '';
+        End If;
+    End If;
+
+    -- Count the number of managers that need to be updated
     SELECT COUNT(PV.entry_id)
     INTO _countToUpdate
     FROM mc.t_param_value PV
@@ -223,7 +249,6 @@ BEGIN
           MT.mgr_type_active > 0;
 
     -- Count the number of managers already in the target state
-
     SELECT COUNT(PV.entry_id)
     INTO _countUnchanged
     FROM mc.t_param_value PV
@@ -242,8 +267,7 @@ BEGIN
     _countToUpdate  := Coalesce(_countToUpdate, 0);
     _countUnchanged := Coalesce(_countUnchanged, 0);
 
-    -- Store the manager names in an array,
-    -- which allows the refcursor to filter by manager name
+    -- Store the manager names in an array, which allows the refcursor to filter by manager name
     -- without using the temporary table
 
     _mgrNames := ARRAY(SELECT manager_name
@@ -264,6 +288,10 @@ BEGIN
             Else
                 _message := format('No %s managers were found in mc.t_mgrs', _managerTypeName);
             End If;
+
+            If _enable AND _disabledComment <> '' Then
+                _message := format('%s; since enabling the managers, filtered to only include those with "%s" in the manager comment', _message, _disabledComment);
+            End If;
         Else
             If _countUnchanged = 1 Then
                 _message := format('The manager is already %s', _activeStateDescription);
@@ -283,7 +311,8 @@ BEGIN
                    PT.param_name AS Parameter_Name,
                    M.mgr_name AS manager_name,
                    MT.mgr_type_name AS Manager_Type,
-                   M.control_from_website
+                   M.control_from_website,
+                   M.comment
             FROM mc.t_param_value PV
                  INNER JOIN mc.t_param_type PT
                    ON PV.param_type_id = PT.param_type_id
@@ -299,7 +328,6 @@ BEGIN
     End If;
 
     If _infoOnly Then
-
         RAISE INFO '';
 
         _formatSpecifier := '%-22s %-15s %-20s %-25s %-25s';
@@ -362,7 +390,8 @@ BEGIN
                    PT.param_name AS Parameter_Name,
                    M.mgr_name AS manager_name,
                    MT.mgr_type_name AS Manager_Type,
-                   M.control_from_website
+                   M.control_from_website,
+                   M.comment
             FROM mc.t_param_value PV
                  INNER JOIN mc.t_param_type PT
                    ON PV.param_type_id = PT.param_type_id
@@ -378,8 +407,26 @@ BEGIN
         RETURN;
     End If;
 
-    -- Update mgractive for the managers in the _mgrNames array
+    CREATE TEMP TABLE Tmp_UpdatedManagers (
+        manager_name citext NOT NULL
+    );
 
+    -- Cache the manager names that will be updated
+    INSERT INTO Tmp_UpdatedManagers (manager_name)
+    SELECT M.mgr_name
+    FROM mc.t_param_value PV
+         INNER JOIN mc.t_param_type PT
+           ON PV.param_type_id = PT.param_type_id
+         INNER JOIN mc.t_mgrs M
+           ON PV.mgr_id = M.mgr_id
+         INNER JOIN mc.t_mgr_types MT
+           ON M.mgr_type_id = MT.mgr_type_id
+    WHERE M.mgr_name = ANY (_mgrNames) AND
+          PT.param_name = 'mgractive' AND
+          PV.value <> _newValue AND
+          MT.mgr_type_active > 0;
+
+    -- Update mgractive for the managers in the _mgrNames array
     UPDATE mc.t_param_value
     SET value = _newValue
     FROM mc.t_param_value PV
@@ -397,6 +444,25 @@ BEGIN
     --
     GET DIAGNOSTICS _updateCount = ROW_COUNT;
 
+    If _disabledComment <> '' Then
+        If _enable Then
+            UPDATE mc.t_mgrs
+            SET comment = Replace(Comment, '; ' || _disabledComment, '')
+            FROM Tmp_UpdatedManagers M
+            WHERE mc.t_mgrs.mgr_name = M.manager_name;
+
+            UPDATE mc.t_mgrs
+            SET comment = Replace(Comment, _disabledComment, '')
+            FROM Tmp_UpdatedManagers M
+            WHERE mc.t_mgrs.mgr_name = M.manager_name;
+        Else
+            UPDATE mc.t_mgrs
+            SET comment = append_to_text(Comment, _disabledComment, _delimiter => '; ')
+            FROM Tmp_UpdatedManagers M
+            WHERE mc.t_mgrs.mgr_name = M.manager_name;
+        End If;
+    End If;
+
     If _updateCount = 1 And _countUnchanged = 0 Then
         _message := format('The manager is now %s', _activeStateDescription);
     Else
@@ -413,12 +479,15 @@ BEGIN
 
     RAISE INFO '%', _message;
 
+    DROP TABLE Tmp_UpdatedManagers;
+
     Open _results For
         SELECT PV.value Manager_State,
                PT.param_name AS Parameter_Name,
                M.mgr_name AS manager_name,
                MT.mgr_type_name AS Manager_Type,
-               M.control_from_website
+               M.control_from_website,
+               M.comment
         FROM mc.t_param_value PV
              INNER JOIN mc.t_param_type PT
                ON PV.param_type_id = PT.param_type_id
@@ -445,15 +514,16 @@ EXCEPTION
     _returnCode := _sqlState;
 
     DROP TABLE IF EXISTS Tmp_ManagerList;
+    DROP TABLE IF EXISTS Tmp_UpdatedManagers;
 END
 $$;
 
 
-ALTER PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
+ALTER PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _disabledcomment text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
 
 --
--- Name: PROCEDURE enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: mc; Owner: d3l243
+-- Name: PROCEDURE enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _disabledcomment text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: mc; Owner: d3l243
 --
 
-COMMENT ON PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text) IS 'EnableDisableManagers';
+COMMENT ON PROCEDURE mc.enable_disable_managers(IN _enable boolean, IN _managertypeid integer, IN _managernamelist text, IN _disabledcomment text, IN _infoonly boolean, IN _includedisabled boolean, INOUT _results refcursor, INOUT _message text, INOUT _returncode text) IS 'EnableDisableManagers';
 

@@ -1,34 +1,55 @@
 --
--- Name: enable_disable_all_managers(text, text, boolean, boolean, text, text); Type: PROCEDURE; Schema: mc; Owner: d3l243
+-- Name: enable_disable_all_managers(text, text, boolean, text, boolean, text, text); Type: PROCEDURE; Schema: mc; Owner: d3l243
 --
 
-CREATE OR REPLACE PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text DEFAULT ''::text, IN _managernamelist text DEFAULT ''::text, IN _enable boolean DEFAULT true, IN _infoonly boolean DEFAULT false, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
+CREATE OR REPLACE PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text DEFAULT ''::text, IN _managernamelist text DEFAULT ''::text, IN _enable boolean DEFAULT true, IN _disabledcomment text DEFAULT ''::text, IN _infoonly boolean DEFAULT false, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
     LANGUAGE plpgsql
     AS $$
 /****************************************************
 **
 **  Desc:
 **      Enable or disable all managers, optionally filtering by manager type ID or manager name
+**      If _disabledComment has a value and _enable is true, only managers with the text in _disabledComment will be enabled
 **
 **  Arguments:
 **    _managerTypeIDList    Optional: comma-separated list of manager type IDs to enable or disable, e.g. '1, 2, 3'
-**    _managerNameList      Optional: if defined, only managers specified here will be enabled;
-**                          Supports the % wildcard; also supports 'all'
+**                          Defined in table T_MgrTypes: 8=Space, 9=DataImport, 11=Analysis Tool Manager, 15=CaptureTaskManager; defaults to 11
+**                          Use 0 to enable/disable all managers for all manager types (with t_mgr_types.mgr_type_active > 0)
+**    _managerNameList      Optional: if defined, only managers specified here will be enabled or disabled;
+**                          Supports the % wildcard; also supports 'All'
 **    _enable               True to enable, false to disable
+**    _disabledComment      Comment to add to the manager when disabling managers; comment will be removed when enabling managers
 **    _infoOnly             When true, show the managers that would be updated
 **    _message              Status message
 **    _returnCode           Return code
 **
 **  Example usage:
-**      BEGIN;
-**          -- Disable the Capture Task Managers and the Analysis Tool Managers on Pub-80 through Pub-89
-**          CALL mc.enable_disable_all_managers(
-**                _managerTypeIDList => '15, 11',
-**                _managerNameList   => 'Pub-8[0-1]%',
-**                _enable            => false,
-**                _infoOnly          => true
-**              );
-**      END;
+**      -- Disable the Capture Task Managers and Analysis Managers on Pub-60 through Pub-61
+**      CALL mc.enable_disable_all_managers(
+**            _managerTypeIDList => '15, 11',
+**            _managerNameList   => 'Pub-6[0-1]%',
+**            _enable            => false,
+**            _disabledComment   => '',
+**            _infoOnly          => true
+**          );
+**
+**      -- Disable all active Capture Task Managers and the Analysis Managers
+**      CALL mc.enable_disable_all_managers(
+**            _managerTypeIDList => '15, 11',
+**            _managerNameList   => '',
+**            _enable            => false,
+**            _disabledComment   => 'Disabled for svc-dms password update',
+**            _infoOnly          => false
+**          );
+**
+**      -- Re-enable the Capture Task Managers and the Analysis Managers
+**      CALL mc.enable_disable_all_managers(
+**            _managerTypeIDList => '15, 11',
+**            _managerNameList   => 'All',
+**            _enable            => true,
+**            _disabledComment   => 'Disabled for svc-dms password update',
+**            _infoOnly          => false
+**          );
 **
 **  Auth:   mem
 **  Date:   05/09/2008
@@ -76,6 +97,7 @@ BEGIN
     _enable            := Coalesce(_enable, false);
     _managerTypeIDList := Trim(Coalesce(_managerTypeIDList, ''));
     _managerNameList   := Trim(Coalesce(_managerNameList, ''));
+    _disabledComment   := Trim(Coalesce(_disabledComment, ''));
     _infoOnly          := Coalesce(_infoOnly, false);
 
     If _managerTypeIDList <> '' Then
@@ -102,11 +124,11 @@ BEGIN
 
     FOREACH _mgrTypeID IN ARRAY _mgrTypeIDs
     LOOP
-
         CALL mc.enable_disable_managers (
                     _enable          => _enable,
                     _managerTypeID   => _mgrTypeID,
                     _managerNameList => _managerNameList,
+                    _disabledComment => _disabledComment,
                     _infoOnly        => _infoOnly,
                     _results         => _results,
                     _message         => _msg,
@@ -120,7 +142,6 @@ BEGIN
         If Trim(Coalesce(_msg, '')) <> '' Then
             _message := public.append_to_text(_message, _msg);
         End If;
-
     END LOOP;
 
 EXCEPTION
@@ -136,16 +157,15 @@ EXCEPTION
                     _logError => true);
 
     _returnCode := _sqlState;
-
 END
 $$;
 
 
-ALTER PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _infoonly boolean, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
+ALTER PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _disabledcomment text, IN _infoonly boolean, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
 
 --
--- Name: PROCEDURE enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _infoonly boolean, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: mc; Owner: d3l243
+-- Name: PROCEDURE enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _disabledcomment text, IN _infoonly boolean, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: mc; Owner: d3l243
 --
 
-COMMENT ON PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _infoonly boolean, INOUT _message text, INOUT _returncode text) IS 'EnableDisableAllManagers';
+COMMENT ON PROCEDURE mc.enable_disable_all_managers(IN _managertypeidlist text, IN _managernamelist text, IN _enable boolean, IN _disabledcomment text, IN _infoonly boolean, INOUT _message text, INOUT _returncode text) IS 'EnableDisableAllManagers';
 
