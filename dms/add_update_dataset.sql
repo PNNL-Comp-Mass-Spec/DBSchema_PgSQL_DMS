@@ -166,6 +166,7 @@ CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _
 **          07/10/2025 mem - Refactor code into procedure update_dataset_service_type_if_required
 **          07/19/2025 mem - Raise an exception if _mode is undefined or unsupported
 **          10/01/2025 mem - Force dataset rating to be 'Unreviewed' when adding a non-QC dataset on a service center instrument
+**          11/05/2026 mem - Fix bug that included dataset type instead of dataset name in the error message
 **
 *****************************************************/
 DECLARE
@@ -1297,7 +1298,7 @@ BEGIN
                     If _returnCode <> '' Then
                         If _eusProposalID = '' And _eusUsageType = '' And _eusUsersList = '' Then
                             _msg := format('Create AutoReq run request failed: dataset %s; EUS Proposal ID, Usage Type, and Users list cannot all be blank -> %s',
-                                            _msType, _message);
+                                            _datasetName, _message);
                         Else
                             _msg := format('Create AutoReq run request failed: dataset %s with Proposal ID "%s", Usage Type "%s", Users List "%s" and Work Package "%s" -> %s',
                                             _datasetName, _eusProposalID, _eusUsageType, _eusUsersList, _workPackage, _message);
