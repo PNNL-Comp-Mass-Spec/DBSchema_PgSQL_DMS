@@ -73,6 +73,7 @@ CREATE OR REPLACE PROCEDURE public.rename_dataset(IN _datasetnameold text DEFAUL
 **                         - Include "echo" at the start of status lines to make copy/paste into a batch file easier
 **          05/16/2025 mem - Replace ">" with "-to-" in echo statements to prevent the text from being redirected to a file
 **          09/25/2026 mem - Coalesce null Dataset ID and Requested Run IDs to 0
+**          11/02/2026 mem - Precede preview data messages with "rem"
 **
 *****************************************************/
 DECLARE
@@ -223,7 +224,7 @@ BEGIN
         -- Old dataset name found; make sure the new name is not already in use
         If Exists (SELECT dataset_id FROM t_dataset WHERE dataset = _datasetNameNew::citext) Then
             If _showRenameCommands Then
-                RAISE INFO 'New dataset name already exists; will use the experiment name associated with the new dataset name';
+                RAISE INFO 'echo New dataset name already exists; will use the experiment name associated with the new dataset name';
                 _datasetAlreadyRenamed := true;
 
                 -- Lookup the experiment for this dataset (using the new dataset name)
@@ -447,8 +448,8 @@ BEGIN
                                          '----------------------------------------'
                                         );
 
-            RAISE INFO '%', _infoHead;
-            RAISE INFO '%', _infoHeadSeparator;
+            RAISE INFO 'rem %', _infoHead;
+            RAISE INFO 'rem %', _infoHeadSeparator;
 
             FOR _previewData IN
                 SELECT Dataset_File_ID,
@@ -467,7 +468,7 @@ BEGIN
                                     _previewData.File_Hash
                                    );
 
-                RAISE INFO '%', _infoData;
+                RAISE INFO 'rem %', _infoData;
             END LOOP;
 
         End If;
@@ -511,8 +512,8 @@ BEGIN
         --------------------------------------------
 
         RAISE INFO '';
-        RAISE INFO '%', _infoHead;
-        RAISE INFO '%', _infoHeadSeparator;
+        RAISE INFO 'rem %', _infoHead;
+        RAISE INFO 'rem %', _infoHeadSeparator;
 
         FOR _previewData IN
             SELECT RR.Request_ID,
@@ -557,7 +558,7 @@ BEGIN
                                 _previewData.Request_Run_Finish
                                );
 
-            RAISE INFO '%', _infoData;
+            RAISE INFO 'rem %', _infoData;
         END LOOP;
     Else
         If Not _infoOnly And Not _datasetAlreadyRenamed Then
@@ -587,8 +588,8 @@ BEGIN
         --------------------------------------------
 
         RAISE INFO '';
-        RAISE INFO '%', _infoHead;
-        RAISE INFO '%', _infoHeadSeparator;
+        RAISE INFO 'rem %', _infoHead;
+        RAISE INFO 'rem %', _infoHeadSeparator;
 
         FOR _previewData IN
             SELECT RL.Request AS Request_ID,
@@ -621,7 +622,7 @@ BEGIN
                                 _previewData.request_run_finish
                                );
 
-            RAISE INFO '%', _infoData;
+            RAISE INFO 'rem %', _infoData;
         END LOOP;
 
     End If;
@@ -653,7 +654,7 @@ BEGIN
                         INNER JOIN Tmp_JobsToUpdate JU
                           ON T.job = JU.job)
     Then
-        RAISE INFO 'No capture task jobs exist in cap.t_tasks for dataset %', _datasetNameOld;
+        RAISE INFO 'echo No capture task jobs exist in cap.t_tasks for dataset %', _datasetNameOld;
     Else
         _formatSpecifier := '%-12s %-25s %-5s %-80s %-80s %-10s %-20s';
 
@@ -677,8 +678,8 @@ BEGIN
                                      '--------------------'
                                     );
 
-        RAISE INFO '%', _infoHead;
-        RAISE INFO '%', _infoHeadSeparator;
+        RAISE INFO 'rem %', _infoHead;
+        RAISE INFO 'rem %', _infoHeadSeparator;
 
         FOR _previewData IN
             SELECT T.Job AS Capture_Task,
@@ -703,7 +704,7 @@ BEGIN
                                 _previewData.Imported
                                );
 
-            RAISE INFO '%', _infoData;
+            RAISE INFO 'rem %', _infoData;
         END LOOP;
     End If;
 
@@ -752,7 +753,7 @@ BEGIN
                         INNER JOIN Tmp_JobsToUpdate JU
                           ON J.job = JU.job)
     Then
-        RAISE INFO 'No analysis jobs exist in sw.t_jobs for dataset %', _datasetNameOld;
+        RAISE INFO 'echo No analysis jobs exist in sw.t_jobs for dataset %', _datasetNameOld;
     Else
         _formatSpecifier := '%-12s %-25s %-5s %-80s %-80s %-10s %-20s';
 
@@ -776,8 +777,8 @@ BEGIN
                                      '--------------------'
                                     );
 
-        RAISE INFO '%', _infoHead;
-        RAISE INFO '%', _infoHeadSeparator;
+        RAISE INFO 'rem %', _infoHead;
+        RAISE INFO 'rem %', _infoHeadSeparator;
 
         FOR _previewData IN
             SELECT J.Job AS Pipeline_Job,
@@ -802,7 +803,7 @@ BEGIN
                                 _previewData.Imported
                                );
 
-            RAISE INFO '%', _infoData;
+            RAISE INFO 'rem %', _infoData;
         END LOOP;
     End If;
 
