@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.6
+-- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.3
 
 SET statement_timeout = 0;
@@ -33,6 +33,7 @@ Evosep_Whisper_40_SPD_30min		1	1	0	30
 Evosep_extended_15_SPD_88min		1	1	0	88
 GC		1	1	0	37
 Glycans		0	0	0	94
+ISO_HILIC_5min		1	1	0	5
 Infusion	Direction infusion	1	1	0	3
 LC-2D-Custom		1	1	0	0
 LC-2D-Formic		1	1	0	0
@@ -47,14 +48,15 @@ LC-Formic_15min		1	1	0	15
 LC-Formic_15min_uPAC		1	1	0	30
 LC-Formic_1hr		1	1	0	60
 LC-Formic_20min		1	1	0	20
-LC-Formic_20min_70SPD	Trap and Elute	1	1	0	20
 LC-Formic_2hr		1	1	0	120
 LC-Formic_30min		1	1	0	30
 LC-Formic_3hr		1	1	0	180
 LC-Formic_45min		0	0	0	45
 LC-Formic_4hr		1	1	0	240
+LC-Formic_50_SPD_30min	Trap and Elute	1	1	0	30
 LC-Formic_50min_uPAC		1	1	0	50
 LC-Formic_5hr		1	0	0	300
+LC-Formic_70_SPD_20min	Trap and Elute	1	1	0	20
 LC-Formic_7min		1	1	0	7
 LC-Formic_80min		0	0	0	80
 LC-Formic_90min		1	1	0	90
@@ -94,6 +96,7 @@ LC-NanoPot_30min	NanoPot separations	1	0	0	30
 LC-NanoPot_3hr	NanoPot separations	1	0	0	180
 LC-NanoSCX-12	Use for placeholder requested runs that can be converted into requested run fractions	1	0	12	0
 LC-NanoSCX-6	Use for placeholder requested runs that can be converted into requested run fractions	1	0	6	0
+LC-Neo-Formic_220_SPD_5Min	Trap and Elute	1	1	0	20
 LC-PCR-Tube		1	0	0	0
 LC-PRISM		1	0	0	0
 LC-Phospho		1	1	0	0

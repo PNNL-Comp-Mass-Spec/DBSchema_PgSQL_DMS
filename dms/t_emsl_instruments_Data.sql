@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.1
--- Dumped by pg_dump version 18.1
+-- Dumped from database version 18.7
+-- Dumped by pg_dump version 18.3
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -111,7 +111,7 @@ COPY public.t_emsl_instruments (eus_instrument_id, eus_display_name, eus_instrum
 34214	Mass Spectrometer: TSQ_4	Mass Spectrometer: TSQ_4	10	\N	\N	2024-08-06 06:15:53	0	0
 34215	Mass Spectrometer: TSQ_5	Mass Spectrometer: TSQ_5	10	\N	\N	2024-08-06 06:15:53	0	0
 34225	Fourier-Transform Ion Cyclotron Resonance (FTICR)	Mass Spectrometer: 21T FTICR (2012)	10	\N	\N	2024-08-06 06:15:53	1	1
-34228	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: LESA QE Plus Orbitrap 2 (2014)	24	\N	\N	2025-11-27 06:16:47.898581	1	1
+34228	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: LESA QE Plus Orbitrap 2 (2014)	24	\N	\N	2026-11-10 23:55:01.682423	1	1
 34229	Proteomic Bottom-up (Targeted) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Vantage Triple Quad TSQ 6 (2014)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
 34230	Mass Spectrometer: FTICR-SIMS	Mass Spectrometer: 7.0 Tesla, 160mm Bore FTICR	10	\N	\N	2024-08-06 06:15:53	0	0
 34231	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE HF Orbitrap 3 (2015)	24	\N	\N	2025-11-27 06:16:47.898581	1	1
@@ -122,29 +122,29 @@ COPY public.t_emsl_instruments (eus_instrument_id, eus_display_name, eus_instrum
 34236	Mass Spectrometer: Agilent_QQQ_01	Mass Spectrometer: Agilent_QQQ_01	10	\N	\N	2024-08-06 06:15:53	0	0
 34237	Mass Spectrometer: Ozone NS	Mass Spectrometer: Ozone NS	10	\N	\N	2024-08-06 06:15:53	0	0
 34244	Metabolomic Gas Chromatography-Mass Spectrometry (GC-MS)	Mass Spectrometer: Q Exactive GC-MS (2016)	24	\N	\N	2025-11-27 06:16:47.898581	0	0
-34245	Proteomic Top-down (Intact) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Fusion Lumos Orbitrap LC-MS 1 (2015)	24	\N	\N	2025-08-20 06:16:11.319862	1	1
+34245	Proteomic Top-down (Intact) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Lumos 1 (2015)	24	\N	\N	2026-11-10 23:55:01.682423	1	1
 34253	Time-of-Flight Aerosol Mass Spectrometer (TOF-AMS)	Mass Spectrometer: TOF-AMS (2016)	10	\N	\N	2024-08-06 06:15:53	1	0
 34254	Metabolomic Liquid State Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE Plus Orbitrap 6 (2020)	24	\N	\N	2025-11-25 06:16:47.846159	1	1
 34255	Proteomic Bottom-up (Targeted) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Altis Triple Quad 1 (2017)	24	\N	\N	2025-11-25 06:16:47.846159	1	0
-34256	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: UHMR QE HF Orbitrap 5 (2015)	10	\N	\N	2025-11-27 06:16:47.898581	1	0
+34256	Proteomic Top-Down (Native) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: UHMR QE HF Orbitrap 5 (2015)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
 34258	Liquid Chromatography - Ion Mobility Spectrometry - Mass Spectrometry (LC-IMS-MS)	Mass Spectrometer: Q-ToF LC-IMS 5 (2013)	24	\N	\N	2025-06-26 06:16:10.244553	0	0
 34259	Liquid Chromatography - Ion Mobility Spectrometry - Mass Spectrometry (LC-IMS-MS)	Mass Spectrometer: IMS 9 Ag-QToF 6 (2015)	24	\N	\N	2025-11-27 06:16:47.898581	1	0
 34260	Metabolomic Gas Chromatography-Mass Spectrometry (GC-MS)	Mass Spectrometer: Agilent GC-MS 4 (2012)	10	\N	\N	2024-12-05 06:16:46.760634	0	0
 34264	Metabolomic Liquid State Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Slim 7 Ag-ToF 8 (2017)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
-34267	Proteomic Top-down (Native) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Lumos 2 (2017)	24	\N	\N	2025-11-26 06:16:47.700399	1	0
+34267	Proteomic Top-down (Intact) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Lumos 2 (2017)	24	\N	\N	2026-11-10 23:55:01.682423	1	0
 34281	Mass Spectrometry (MS) Imaging	Mass Spectrometer: Waters Synapt G2 QToF 1 (2018)	10	\N	\N	2025-11-25 06:16:47.846159	1	1
 34285	Mass Spectrometer: Laser Ablation Isotope Ratio	Laser Ablation IRMS (IRMS 3)	10	\N	\N	2021-05-11 06:15:03	Y	N
 34286	Mass Spectrometer: Gas Chromatograph Isotope Ratio	Isotope Ratio Mass Spectrometry (IRMS 2)	10	\N	\N	2021-05-11 06:15:03	Y	N
 34287	Mass Spectrometer: Elemental Analyzer Isotope Ratio	Isotope Ratio Mass Spectrometry (IRMS 1)	10	\N	\N	2021-05-11 06:15:03	Y	N
 34289	Liquid Chromatography - Ion Mobility Spectrometry - Mass Spectrometry (LC-IMS-MS)	Mass Spectrometer: IMS 10 Ag-QToF 7 (2018)	24	\N	\N	2025-11-27 06:16:47.898581	1	0
-34297	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE HFX Orbitrap 1 (2019)	24	\N	\N	2025-11-27 06:16:47.898581	1	1
-34298	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE HFX Orbitrap 2 (2020)	24	\N	\N	2025-11-27 06:16:47.898581	1	1
+34297	MetaProteomic Bottom-up (Complex Community) Liquid Chromatography-Mass Spectrometry	Mass Spectrometer: QE HFX Orbitrap 1 (2019)	24	\N	\N	2026-11-10 23:55:01.682423	1	1
+34298	Proteomic Bottom-up (Post-Translational Modifications [PTM]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE HFX Orbitrap 2 (2020)	24	\N	\N	2026-11-10 23:55:01.682423	1	1
 34307	Proteomic Bottom-up (Targeted) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Altis Triple Quad 3 (2019)	24	\N	\N	2025-11-25 06:16:47.846159	1	0
 34308	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: QE HFX Orbitrap 3 (2019)	24	\N	\N	2025-11-27 06:16:47.898581	1	0
 34313	Metabolomic Liquid State Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Eclipse Orbitrap 1 (2020)	24	\N	\N	2025-11-26 06:16:47.700399	1	1
 34314	Mass Spectrometer: AgQToF	Mass Spectrometer: AgQToF	24	\N	\N	2024-08-06 06:15:53	0	1
-34321	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Eclipse Orbitrap 2 (2020)	24	\N	\N	2025-11-27 06:16:47.898581	1	0
-34322	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 1 (2020)	10	\N	\N	2025-11-27 06:16:47.898581	1	0
+34321	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Eclipse Orbitrap 2 (2020)	24	\N	\N	2026-11-10 23:55:01.682423	1	0
+34322	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 1 (2020)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
 34331	Pyrolysis Gas Chromatography-Mass Spectrometry (GC-MS)	Mass Spectrometer: Pyrolysis GC-MS (2019)	10	\N	\N	2024-08-06 06:15:53	1	0
 34332	Fourier-Transform Ion Cyclotron Resonance (FTICR)	Mass Spectrometer: 7T FTICR SciMax01 (2021)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
 35000	Mass Spectrometer: SciMax	Mass Spectrometer: SciMax01	10	\N	\N	2021-11-30 06:15:04	0	0
@@ -155,11 +155,11 @@ COPY public.t_emsl_instruments (eus_instrument_id, eus_display_name, eus_instrum
 35024	Liquid Chromatography - Ion Mobility Spectrometry - Mass Spectrometry (LC-IMS-MS)	Mass Spectrometer: IMS 12 Ag-QToF 9 (2023)	10	\N	\N	2026-01-30 06:16:50.156536	1	0
 35025	Lipidomics Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Q-ToF LC-MS 3 (2010) - DUPLICATE	\N	\N	\N	2024-08-06 06:15:53	0	0
 35026	Lipidomics Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Q-ToF LC-MS 2 (2010) - DUPLICATE	\N	\N	\N	2024-08-06 06:15:53	0	0
-35027	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Ascend Orbitrap 1 (2023)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
-35028	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 2 (2022)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
-35029	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 3 (2023)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
-35030	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 4 (2023)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
-35031	Lipidomics Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Lumos03 (2018)	10	\N	\N	2025-11-26 06:16:47.700399	1	0
+35027	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Ascend Orbitrap 1 (2023)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
+35028	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 2 (2022)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
+35029	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 3 (2023)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
+35030	Proteomic Bottom-up (Stable Isotope Probing [SIP]) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 4 (2023)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
+35031	Lipidomics Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Lumos 3 (2018)	10	\N	\N	2026-11-10 23:55:01.682423	1	0
 35032	Top-down (Intact) Proteomic Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Q Exactive HF UHMR 5 (2015) - DUPLICATE	\N	\N	\N	2024-08-06 06:15:53	0	0
 35033	Metabolomic Liquid State Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Q Exactive LC-MS 6 (2023) - DUPLICATE	\N	\N	\N	2024-08-06 06:15:53	0	0
 35034	Proteomic Bottom-up (Targeted) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Altis Triple Quad LC-MS 1 (2017) - DUPLICATE	10	\N	\N	2025-08-20 06:16:11.319862	0	0
@@ -169,8 +169,9 @@ COPY public.t_emsl_instruments (eus_instrument_id, eus_display_name, eus_instrum
 35038	Fourier-Transform Ion Cyclotron Resonance (FTICR)	Mass Spectrometer: 12T FTICR-MALDI (2004) - DUPLICATE	\N	\N	\N	2024-08-06 06:15:53	0	0
 35046	Aerosol Mass Spectrometry (MS) Nanospray Desorption Electrospray Ionization (nano-DESI)	Mass Spectrometer: nano-DESI Exploris Orbitrap MX 1 (2024)	10	\N	\N	2025-11-25 06:16:47.846159	1	0
 35047	Mass Spectrometry (MS) Imaging	Mass Spectrometer: TIMS ToF Flex 1 (2024)	10	\N	\N	2025-11-27 06:16:47.898581	1	0
-35064	Proteomic Bottom-up (Labeled) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 6 (2023)	24	\N	\N	2025-11-27 06:16:47.898581	1	0
+35064	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Exploris Orbitrap 6 (2023)	24	\N	\N	2026-11-10 23:55:01.682423	1	0
 35067	Proteomic Bottom-up (Targeted) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Altis Triple Quad 4 (2024)	24	\N	\N	2025-11-25 06:16:47.846159	1	0
+35077	Proteomic Bottom-up (Global) Liquid Chromatography-Mass Spectrometry (LC-MS)	Mass Spectrometer: Astral Z03 (2026)	24	\N	\N	2026-11-10 23:55:01.682423	1	0
 \.
 
 

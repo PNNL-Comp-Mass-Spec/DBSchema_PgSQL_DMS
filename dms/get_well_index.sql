@@ -14,8 +14,8 @@ CREATE OR REPLACE FUNCTION public.get_well_index(_wellposition text, _wellcount 
 **      The first row of the plate has wells A01 through A12
 **      The last  row of the plate has wells H01 through H12
 **
-**      For 384 well plates
-**      the index position of the well is between 1 and 384
+**      For 384 well plates the index position of the well
+**      is between 1 and 384
 **
 **      The first row of the plate has wells A01 through A24
 **      The last  row of the plate has wells P01 through P24

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.6
+-- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.3
 
 SET statement_timeout = 0;
@@ -707,6 +707,7 @@ COPY public.t_organisms (organism_id, organism, organism_db_name, created, descr
 1001	QC_Test	Shewanella_oneidensis_MR1_2010-04-22	2004-07-29 17:15:39	Not an actual organism. Supports process QC activ	QC_Test	\\\\gigasax\\DMS_Organism_Files\\QC_Test\\	http://gigasax/DMS_Organism_Files/QC_Test/	\N	\N	\N	\N	\N	\N	\N	\N	\N	0	0	1	\N	\N	1
 1862	Quercus_agrifolia		2025-06-11 12:37:55.548705	California live oak	Q_agrifolia	\\\\gigasax\\DMS_Organism_Files\\Quercus_agrifolia\\		Eukaryota	Viridiplantae	Streptophyta	Magnoliopsida	Fagales	Fagaceae	Quercus	agrifolia	na	0	0	1	97693	97693	1
 1887	Quercus_sp		2025-10-03 19:06:27.304432	Oak tree	Quercus	\\\\gigasax\\DMS_Organism_Files\\Quercus\\	https://gigasax/DMS_Organism_Files/Quercus/	Eukaryota	Viridiplantae	Streptophyta	Magnoliopsida	Fagales	Fagaceae	Quercus	na	na	0	0	1	3511	3511	1
+1910	Rahnella_aceris		2026-11-02 20:09:21.933023	Rahnella aceris	R_aceris	\\\\gigasax\\DMS_Organism_Files\\Rahnella_aceris\\	https://gigasax/DMS_Organism_Files/Rahnella_aceris/		Pseudomonadati	Pseudomonadota	Gammaproteobacteria	Enterobacterales	Yersiniaceae	Rahnella	aceris	na	0	0	1	2703885	2703885	1
 1472	Ralstonia_eutropha_H16		2016-01-29 16:46:16	\N	R_eutropha_H16	\\\\gigasax\\DMS_Organism_Files\\Ralstonia_eutropha_H16\\	http://gigasax/DMS_Organism_Files/Ralstonia_eutropha_H16/	Bacteria	Prokaryote	Proteobacteria	Betaproteobacteria	Burkholderiales	Burkholderiaceae	Cupriavidus	necator	Ralstonia eutropha H16	0	0	1	381666	381666	1
 1037	Ralstonia_pickettii	Ralstonia_solanacearum_GMI1000_RefSeq_uid57593_2014-10-20	2006-01-17 14:13:12	Ralstonia pickettii	R_pickettii	\\\\gigasax\\DMS_Organism_Files\\Ralstonia_pickettii\\	http://gigasax/DMS_Organism_Files/Ralstonia_pickettii/	Bacteria	Prokaryote	Proteobacteria	Betaproteobacteria	Burkholderiales	Burkholderiaceae	Ralstonia	pickettii	\N	11	0	1	329	329	1
 36	Rattus_norvegicus	Rattus_norvegicus_UniProt_2020-06-29	2003-09-02 00:00:00	Rattus Norvegicus (Norway rat)	R_norvegicus	\\\\gigasax\\DMS_Organism_Files\\Rattus_norvegicus\\	https://gigasax/DMS_Organism_Files/Rattus_norvegicus/	Eukaryota	Metazoa	Chordata	Mammalia	Rodentia	Muridae	Rattus	norvegicus	na	1	2	1	10116	10116	1
@@ -922,7 +923,7 @@ COPY public.t_organisms (organism_id, organism, organism_db_name, created, descr
 -- Name: t_organisms_organism_id_seq; Type: SEQUENCE SET; Schema: public; Owner: d3l243
 --
 
-SELECT pg_catalog.setval('public.t_organisms_organism_id_seq', 1909, true);
+SELECT pg_catalog.setval('public.t_organisms_organism_id_seq', 1910, true);
 
 
 --

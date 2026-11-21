@@ -40,6 +40,7 @@ DataFolders	DMS Pipeline Data		0	27	\N	0	1	\N
 EMSL_21T	Research		1	1	FT	1	1	\N
 EMSL_Agilent_FTMS	Research		1	1	FT	0	1	\N
 EMSL_Agilent_GC_MS	Metabolomics		1	18	GC	1	1	\N
+EMSL_Astral	LC-HMS with MS/MS		1	13	ORB	1	1	\N
 EMSL_Bruker_FTMS	Research		1	1	FT	1	1	\N
 EMSL_Eclipse	LC-HMS with MS/MS		1	13	ORB	1	1	\N
 EMSL_Exploris	LC-HMS with MS/MS; optionally HCD		1	5	ORB	1	1	\N

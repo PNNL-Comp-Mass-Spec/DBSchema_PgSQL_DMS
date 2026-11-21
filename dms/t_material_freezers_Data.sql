@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.4
+-- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.3
 
 SET statement_timeout = 0;
@@ -51,6 +51,7 @@ COPY public.t_material_freezers (freezer_id, freezer, freezer_tag, comment, stat
 41	-80 BSF1208F_Old	1208F_Old	Stirling Ultracold, model SU780XLE, property WD85409, serial 18101-12398 (renamed to 2222A in June 2021, then 2222B in October 2021)	Active
 18	-80 BSF1211A	1211A	\N	Active
 19	-80 BSF1213A	1213A	\N	Active
+79	-80 BSF1229 Phospho Staging	-80_BSF1229_Phospho_Staging	BSF/1229 Phosphopeptide Staging freezer	Active
 21	-80 BSF1232A	1232A	\N	Active
 51	-80 BSF1246A	1246A	Stirling Ultracold, model SU780XLE, property PT15996, serial 22120-20771	Active
 45	-80 BSF2222A	2222A	BSL1 freezer; Stirling Ultracold, model SU780XLE, property WD86042, serial 21090-16573	Active
@@ -85,7 +86,7 @@ COPY public.t_material_freezers (freezer_id, freezer, freezer_tag, comment, stat
 -- Name: t_material_freezers_freezer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: d3l243
 --
 
-SELECT pg_catalog.setval('public.t_material_freezers_freezer_id_seq', 78, true);
+SELECT pg_catalog.setval('public.t_material_freezers_freezer_id_seq', 79, true);
 
 
 --

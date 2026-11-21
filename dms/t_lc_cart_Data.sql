@@ -136,6 +136,7 @@ COPY public.t_lc_cart (cart_id, cart_name, cart_state_id, cart_description, crea
 133	Teton	2	Thermo Vanquish Neo system - Autosampler, Binary Pump, Column Compartment	2022-10-21 14:32:00
 43	Tiger	10	First ARRA NexGen L 3 Agilent Pumps (2 nano and 1 cap) 8 Two Position Valves and 4 Multi-Position valves, PAL	2010-03-16 12:38:00
 126	Titus	2	Thermo Dionex Ultimate 3000 with autosampler, gradient pump, loading pump, and column heating / trapping compartment	2021-09-13 13:25:00
+152	Todd	2	Thermo Vanquish Neo system - Autosampler and Binary Pump	2026-10-27 14:10:06.870159
 128	Tonga	2	Formerly the NMR fractionation LC.  Agilent 1290 Infinity II Pump, Autosampler, Column Heater, UV detector and Fraction collector	2022-06-10 10:58:00
 38	VENUS	10	metal-free, up to 5k psi	2009-02-12 13:00:00
 108	ValcoNanoPump	2	This is manual testing configuration for pump from Valco Feb 2018	2018-02-22 13:12:00
@@ -150,7 +151,7 @@ COPY public.t_lc_cart (cart_id, cart_name, cart_state_id, cart_description, crea
 -- Name: t_lc_cart_cart_id_seq; Type: SEQUENCE SET; Schema: public; Owner: d3l243
 --
 
-SELECT pg_catalog.setval('public.t_lc_cart_cart_id_seq', 151, true);
+SELECT pg_catalog.setval('public.t_lc_cart_cart_id_seq', 152, true);
 
 
 --
