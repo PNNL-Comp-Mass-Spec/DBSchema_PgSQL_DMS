@@ -63,9 +63,9 @@ CREATE OR REPLACE FUNCTION public.get_service_center_use_type(_datasetname text,
 **      - If dataset type contains MALDI, service_type is 104
 **      - If instrument group contains MALDI or is EMSL_QExactive_Imaging or timsTOF_Flex, service_type is 104 (this includes MALDI_timsTOF_Imaging)
 **      - If separation type or separation group is 'LC-Nano-Lipidomics' or 'LC-Nano-Metabolomics', service_type is 101
-**      - If separation type or separation group is 'LC-metabolomics_Hormones' or 'LC-metabolomics_Oxylipids', service_type is 111 (later in 2026, LC-metabolomics_Oxylipids will be type 101)
-**      - If sample_type for the separation type is Lipids, service_type is 111
-**      - If sample_type for the separation type is Metabolites, service_type is 112
+**      - If separation type or separation group is 'LC-metabolomics_Hormones' or 'LC-metabolomics_Oxylipids', service_type is 114 (later in 2026, LC-metabolomics_Oxylipids will be type 101)
+**      - If sample_type for the separation type is Lipids, service_type is 114
+**      - If sample_type for the separation type is Metabolites, service_type is 114
 **      - If sample_type for the separation type is Glycans, service_type is 103 (long standard peptides)
 **      - If acquisition time is 5 minutes or shorter, type is 110
 **      - If separation type or separation group has '-NanoPot', service_type is 100
@@ -152,6 +152,7 @@ CREATE OR REPLACE FUNCTION public.get_service_center_use_type(_datasetname text,
 **          09/29/2026 mem - Remove type 102 and instead treat matching datasets as type 100 (Peptides: Advanced MS)
 **                         - Treat Lipids and Metabolites as type 114, disabling types 111 (Lipids) and 112 (Metabolites)
 **          10/27/2026 mem - Use service type ID 110 for separation group/type 'ISO_HILIC_5min'
+**          11/23/2026 mem - Treat LC-Metabolomics separation group/types as type 114 (but only if they are not LC-Nano)
 **
 *****************************************************/
 DECLARE
@@ -335,8 +336,10 @@ BEGIN
     End If;
 
     -- Check for LC-metabolomics datasets
-    If _separationType IN ('LC-metabolomics', 'LC-metabolomics_Oxylipids') OR _separationGroup IN ('LC-metabolomics', 'LC-metabolomics_Oxylipids')  Then
-        RETURN 114;       -- Lipids
+    If _separationType  LIKE 'LC%Metabolomics%' And NOT _separationType  LIKE 'LC-Nano%' OR
+       _separationGroup LIKE 'LC%Metabolomics%' And NOT _separationGroup LIKE 'LC-Nano%'
+    Then
+        RETURN 114;       -- Lipids or Metabolites
     End If;
 
     -- Check for an MRM (aka SRM) dataset
