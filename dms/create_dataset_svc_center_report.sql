@@ -78,6 +78,7 @@ CREATE OR REPLACE PROCEDURE public.create_dataset_svc_center_report(IN _enddate 
 **          08/01/2026 mem - Allow acq_length_minutes to be zero, since MALDI datasets can be very short (e.g. https://dms2.pnl.gov/dataset/show/mix_set2_0_F9_MS)
 **          10/09/2026 mem - Table t_service_cost_rate now has 7 service types per cost group
 **                         - Update service type IDs to be between 100 and 114
+**          11/30/2026 mem - Remove unnecessary join to Tmp_Datasets_to_Update when populating Tmp_Datasets_to_Add
 **
 *****************************************************/
 DECLARE
@@ -362,8 +363,6 @@ BEGIN
                FROM t_dataset DS
                     LEFT OUTER JOIN t_requested_run RR
                       ON DS.dataset_id = RR.dataset_id
-                    LEFT OUTER JOIN Tmp_Datasets_to_Update DTU
-                      ON DS.dataset_id = DTU.dataset_id
                WHERE DS.dataset_state_id = 3 AND
                      DS.acq_time_start >= _startDate AND
                      DS.acq_time_start <  _beginningOfNextDay AND
