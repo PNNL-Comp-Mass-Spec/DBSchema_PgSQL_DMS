@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.3
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -18,7 +18,7 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Data for Name: t_cron_interval; Type: TABLE DATA; Schema: timetable; Owner: d3l243
+-- Data for Name: t_cron_interval; Type: TABLE DATA; Schema: timetable; Owner: pgdms
 --
 
 COPY timetable.t_cron_interval (interval_id, cron_interval, interval_description) FROM stdin;
@@ -121,7 +121,7 @@ COPY timetable.t_cron_interval (interval_id, cron_interval, interval_description
 
 
 --
--- Name: t_cron_interval_interval_id_seq; Type: SEQUENCE SET; Schema: timetable; Owner: d3l243
+-- Name: t_cron_interval_interval_id_seq; Type: SEQUENCE SET; Schema: timetable; Owner: pgdms
 --
 
 SELECT pg_catalog.setval('timetable.t_cron_interval_interval_id_seq', 96, true);

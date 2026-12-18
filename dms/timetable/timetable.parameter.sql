@@ -1,5 +1,5 @@
 --
--- Name: parameter; Type: TABLE; Schema: timetable; Owner: d3l243
+-- Name: parameter; Type: TABLE; Schema: timetable; Owner: pgdms
 --
 
 CREATE TABLE timetable.parameter (
@@ -10,16 +10,16 @@ CREATE TABLE timetable.parameter (
 );
 
 
-ALTER TABLE timetable.parameter OWNER TO d3l243;
+ALTER TABLE timetable.parameter OWNER TO pgdms;
 
 --
--- Name: TABLE parameter; Type: COMMENT; Schema: timetable; Owner: d3l243
+-- Name: TABLE parameter; Type: COMMENT; Schema: timetable; Owner: pgdms
 --
 
 COMMENT ON TABLE timetable.parameter IS 'Stores parameters passed as arguments to a chain task';
 
 --
--- Name: parameter parameter_pkey; Type: CONSTRAINT; Schema: timetable; Owner: d3l243
+-- Name: parameter parameter_pkey; Type: CONSTRAINT; Schema: timetable; Owner: pgdms
 --
 
 ALTER TABLE ONLY timetable.parameter
@@ -28,17 +28,16 @@ ALTER TABLE ONLY timetable.parameter
 ALTER TABLE timetable.parameter CLUSTER ON parameter_pkey;
 
 --
--- Name: parameter parameter_task_id_fkey; Type: FK CONSTRAINT; Schema: timetable; Owner: d3l243
+-- Name: parameter parameter_task_id_fkey; Type: FK CONSTRAINT; Schema: timetable; Owner: pgdms
 --
 
 ALTER TABLE ONLY timetable.parameter
     ADD CONSTRAINT parameter_task_id_fkey FOREIGN KEY (task_id) REFERENCES timetable.task(task_id) ON UPDATE CASCADE ON DELETE CASCADE;
 
 --
--- Name: TABLE parameter; Type: ACL; Schema: timetable; Owner: d3l243
+-- Name: TABLE parameter; Type: ACL; Schema: timetable; Owner: pgdms
 --
 
-GRANT INSERT,DELETE,TRUNCATE,UPDATE ON TABLE timetable.parameter TO pgdms;
 GRANT SELECT ON TABLE timetable.parameter TO readaccess;
 GRANT SELECT ON TABLE timetable.parameter TO writeaccess;
 

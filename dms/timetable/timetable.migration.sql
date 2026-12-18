@@ -1,5 +1,5 @@
 --
--- Name: migration; Type: TABLE; Schema: timetable; Owner: d3l243
+-- Name: migration; Type: TABLE; Schema: timetable; Owner: pgdms
 --
 
 CREATE TABLE timetable.migration (
@@ -8,10 +8,10 @@ CREATE TABLE timetable.migration (
 );
 
 
-ALTER TABLE timetable.migration OWNER TO d3l243;
+ALTER TABLE timetable.migration OWNER TO pgdms;
 
 --
--- Name: migration migration_pkey; Type: CONSTRAINT; Schema: timetable; Owner: d3l243
+-- Name: migration migration_pkey; Type: CONSTRAINT; Schema: timetable; Owner: pgdms
 --
 
 ALTER TABLE ONLY timetable.migration
@@ -20,9 +20,8 @@ ALTER TABLE ONLY timetable.migration
 ALTER TABLE timetable.migration CLUSTER ON migration_pkey;
 
 --
--- Name: TABLE migration; Type: ACL; Schema: timetable; Owner: d3l243
+-- Name: TABLE migration; Type: ACL; Schema: timetable; Owner: pgdms
 --
 
 GRANT SELECT ON TABLE timetable.migration TO writeaccess;
-GRANT INSERT,DELETE,TRUNCATE,UPDATE ON TABLE timetable.migration TO pgdms;
 

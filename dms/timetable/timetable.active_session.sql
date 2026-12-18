@@ -1,5 +1,5 @@
 --
--- Name: active_session; Type: TABLE; Schema: timetable; Owner: d3l243
+-- Name: active_session; Type: TABLE; Schema: timetable; Owner: pgdms
 --
 
 CREATE UNLOGGED TABLE timetable.active_session (
@@ -10,18 +10,17 @@ CREATE UNLOGGED TABLE timetable.active_session (
 );
 
 
-ALTER TABLE timetable.active_session OWNER TO d3l243;
+ALTER TABLE timetable.active_session OWNER TO pgdms;
 
 --
--- Name: TABLE active_session; Type: COMMENT; Schema: timetable; Owner: d3l243
+-- Name: TABLE active_session; Type: COMMENT; Schema: timetable; Owner: pgdms
 --
 
 COMMENT ON TABLE timetable.active_session IS 'Stores information about active sessions';
 
 --
--- Name: TABLE active_session; Type: ACL; Schema: timetable; Owner: d3l243
+-- Name: TABLE active_session; Type: ACL; Schema: timetable; Owner: pgdms
 --
 
 GRANT SELECT ON TABLE timetable.active_session TO writeaccess;
-GRANT INSERT,DELETE,TRUNCATE,UPDATE ON TABLE timetable.active_session TO pgdms;
 

@@ -1,5 +1,5 @@
 --
--- Name: log; Type: TABLE; Schema: timetable; Owner: d3l243
+-- Name: log; Type: TABLE; Schema: timetable; Owner: pgdms
 --
 
 CREATE TABLE timetable.log (
@@ -12,18 +12,17 @@ CREATE TABLE timetable.log (
 );
 
 
-ALTER TABLE timetable.log OWNER TO d3l243;
+ALTER TABLE timetable.log OWNER TO pgdms;
 
 --
--- Name: TABLE log; Type: COMMENT; Schema: timetable; Owner: d3l243
+-- Name: TABLE log; Type: COMMENT; Schema: timetable; Owner: pgdms
 --
 
 COMMENT ON TABLE timetable.log IS 'Stores log entries of active sessions';
 
 --
--- Name: TABLE log; Type: ACL; Schema: timetable; Owner: d3l243
+-- Name: TABLE log; Type: ACL; Schema: timetable; Owner: pgdms
 --
 
 GRANT SELECT ON TABLE timetable.log TO writeaccess;
-GRANT INSERT,DELETE,TRUNCATE,UPDATE ON TABLE timetable.log TO pgdms;
 

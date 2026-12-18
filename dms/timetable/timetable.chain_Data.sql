@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.6
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -18,7 +18,7 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
--- Data for Name: chain; Type: TABLE DATA; Schema: timetable; Owner: d3l243
+-- Data for Name: chain; Type: TABLE DATA; Schema: timetable; Owner: pgdms
 --
 
 COPY timetable.chain (chain_id, chain_name, run_at, max_instances, timeout, live, self_destruct, exclusive_execution, client_name, on_error) FROM stdin;
@@ -127,7 +127,7 @@ COPY timetable.chain (chain_id, chain_name, run_at, max_instances, timeout, live
 
 
 --
--- Name: chain_chain_id_seq; Type: SEQUENCE SET; Schema: timetable; Owner: d3l243
+-- Name: chain_chain_id_seq; Type: SEQUENCE SET; Schema: timetable; Owner: pgdms
 --
 
 SELECT pg_catalog.setval('timetable.chain_chain_id_seq', 111, true);
