@@ -12,7 +12,8 @@ CREATE VIEW pc.v_creation_string_lookup AS
     k.keyword,
     v.value_string
    FROM (pc.t_creation_option_keywords k
-     JOIN pc.t_creation_option_values v ON ((k.keyword_id = v.keyword_id)));
+     JOIN pc.t_creation_option_values v ON ((k.keyword_id = v.keyword_id)))
+  WHERE (v.value_string OPERATOR(public.<>) 'decoyX'::public.citext);
 
 
 ALTER VIEW pc.v_creation_string_lookup OWNER TO d3l243;

@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 17.2
--- Dumped by pg_dump version 17.2
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -28,7 +28,7 @@ COPY pc.t_creation_option_values (value_id, value_string, display, description, 
 4	fasta	Standard FASTA	Standard FASTA file in ASCII text format	2
 5	fastapro	FASTA.pro file for X!Tandem	The FASTA.pro file is a binary form of an original FASTA file	2
 8	decoy	Decoy	Combined Forward/Reverse FASTA file	1
-9	decoyX	DecoyX	Combined Forward/Reverse FASTA file using XXX.	1
+9	decoyX	DecoyX	Deprecated, do not use; Combined Forward/Reverse FASTA file using XXX	1
 \.
 
 
