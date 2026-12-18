@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.7
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -31,14 +31,13 @@ DMS	configured_dbs	2024-04-18 16:21:42.034525-07
 DMS	cpu_load	2024-04-17 15:08:40.774023-07
 DMS	db_size	2024-04-17 15:08:40.781115-07
 DMS	db_stats	2024-04-17 15:08:40.760511-07
-DMS	index_changes	2026-10-19 23:02:46.448861-07
 DMS	index_stats	2024-04-17 15:08:40.765174-07
 DMS	instance_up	2024-04-17 15:08:40.762727-07
 DMS	kpi	2024-04-17 15:08:40.764507-07
 DMS	locks	2024-04-17 15:08:40.761212-07
 DMS	locks_mode	2024-04-17 15:08:40.766247-07
 DMS	object_changes	2024-04-18 16:30:42.082101-07
-DMS	privilege_changes	2026-10-10 18:16:44.712314-07
+DMS	privilege_changes	2026-12-13 19:13:55.88398-08
 DMS	psutil_cpu	2024-04-17 15:08:40.77959-07
 DMS	psutil_disk	2024-04-17 15:08:40.774694-07
 DMS	psutil_disk_io_total	2024-04-17 15:08:40.767207-07

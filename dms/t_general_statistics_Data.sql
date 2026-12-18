@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.7
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -22,28 +22,28 @@ SET row_security = off;
 --
 
 COPY public.t_general_statistics (entry_id, category, label, value, last_affected) FROM stdin;
-1000	Job_Count	All	2588051.000	2026-11-20 17:04:03.334798
-1001	Job_Count	Last 7 days	823.000	2026-11-20 17:04:03.334798
-1002	Job_Count	Last 30 days	10354.000	2026-11-20 17:04:03.334798
-1003	Job_Count	New	10.000	2026-11-20 17:04:03.334798
-1004	Campaign_Count	All	2268.000	2026-11-20 14:04:03.341923
-1005	Campaign_Count	Last 7 days	2.000	2026-11-20 14:04:03.341923
-1006	Campaign_Count	Last 30 days	7.000	2026-11-20 14:04:03.341923
+1000	Job_Count	All	2596240.000	2026-12-16 17:04:03.066455
+1001	Job_Count	Last 7 days	875.000	2026-12-16 17:04:03.066455
+1002	Job_Count	Last 30 days	9701.000	2026-12-16 17:04:03.066455
+1003	Job_Count	New	2.000	2026-12-16 05:04:03.030519
+1004	Campaign_Count	All	2277.000	2026-12-16 17:04:03.066455
+1005	Campaign_Count	Last 7 days	1.000	2026-12-16 17:04:03.066455
+1006	Campaign_Count	Last 30 days	11.000	2026-12-16 17:04:03.066455
 1007	CellCulture_Count	All	20022.000	2026-11-18 17:04:03.343585
 1008	CellCulture_Count	Last 7 days	0.000	2026-11-20 17:04:03.334798
 1009	CellCulture_Count	Last 30 days	1.000	2026-11-18 17:04:03.343585
-1010	Dataset_Count	All	1474522.000	2026-11-20 17:04:03.334798
-1011	Dataset_Count	Last 7 days	749.000	2026-11-20 17:04:03.334798
-1012	Dataset_Count	Last 30 days	9558.000	2026-11-20 17:04:03.334798
-1013	Experiment_Count	All	465271.000	2026-11-20 17:04:03.334798
-1014	Experiment_Count	Last 7 days	220.000	2026-11-20 17:04:03.334798
-1015	Experiment_Count	Last 30 days	2772.000	2026-11-20 17:04:03.334798
-1016	Organism_Count	All	894.000	2026-11-02 23:04:03.367488
-1017	Organism_Count	Last 7 days	0.000	2026-11-04 23:04:03.365201
-1018	Organism_Count	Last 30 days	1.000	2026-11-14 20:04:03.340779
-1019	RawDataTB	All	1155	2026-11-18 20:04:03.34166
-1020	RawDataTB	Last 7 days	1	2026-11-20 17:04:03.334798
-1021	RawDataTB	Last 30 days	18	2026-11-18 14:04:03.344338
+1010	Dataset_Count	All	1481316.000	2026-12-16 17:04:03.066455
+1011	Dataset_Count	Last 7 days	806.000	2026-12-16 17:04:03.066455
+1012	Dataset_Count	Last 30 days	8053.000	2026-12-16 17:04:03.066455
+1013	Experiment_Count	All	466033.000	2026-12-16 17:04:03.066455
+1014	Experiment_Count	Last 7 days	87.000	2026-12-16 17:04:03.066455
+1015	Experiment_Count	Last 30 days	1206.000	2026-12-16 17:04:03.066455
+1016	Organism_Count	All	895.000	2026-12-07 17:04:03.866731
+1017	Organism_Count	Last 7 days	0.000	2026-12-09 17:04:03.869277
+1018	Organism_Count	Last 30 days	1.000	2026-12-07 17:04:03.866731
+1019	RawDataTB	All	1172	2026-12-16 17:04:03.066455
+1020	RawDataTB	Last 7 days	2	2026-12-16 17:04:03.066455
+1021	RawDataTB	Last 30 days	19	2026-12-16 17:04:03.066455
 \.
 
 

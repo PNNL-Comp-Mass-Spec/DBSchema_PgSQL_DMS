@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 17.6
--- Dumped by pg_dump version 17.2
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -31,6 +31,7 @@ COPY public.t_dataset_type_name (dataset_type_id, dataset_type, description, act
 103	DIA-HMS-ETD-HMSn	High res MS with DIA ETD HMSn	1
 57	DIA-HMS-HCD-CID-MSn	High res MS with HCD-HMSn and DIA-CID-MSn	1
 55	DIA-HMS-HCD-HMSn	High res MS with DIA HCD HMSn	1
+105	DIA-HMS-HCD-HMSn_PlaceholderDataset	High res MS with DIA HCD HMSn placeholder dataset (no actual instrument file or dataset directory, but is service center eligible)	0
 102	DIA-HMS-HMSn	High res MS with DIA HMSn	1
 101	DIA-HMS-PTR-HMSn	High res MS with DIA PTR HMSn	1
 27	DataFiles	DMS Pipeline Data or Data Packages	0
@@ -58,6 +59,7 @@ COPY public.t_dataset_type_name (dataset_type_id, dataset_type, description, act
 13	HMS-HCD-HMSn	High res MS with high res HCD MSn	1
 54	HMS-HCD-MSn	High res MS with low res HCD MSn	1
 5	HMS-HMSn	High res MS with high res CID MSn (and possibly some low res MSn)	1
+104	HMS-HMSn_PlaceholderDataset	HMS-HMSn placeholder dataset (no actual instrument file or dataset directory, but is service center eligible)	1
 3	HMS-MSn	High res MS with low res CID MSn	1
 16	HMS-PQD-CID/ETD-MSn	High res MS with low res PQD MSn and low res CID or ETD MSn (decision tree)	1
 17	HMS-PQD-ETD-MSn	High res MS with low res PQD MSn and low res ETD-based MSn	1

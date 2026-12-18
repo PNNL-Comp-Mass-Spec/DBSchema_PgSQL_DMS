@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.7
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -286,7 +286,8 @@ COPY public.t_instrument_name (instrument_id, instrument, instrument_class, inst
 174	XevoG2_01	Waters_TOF	Waters_TOF	3536	5173	secfso	Inactive	BSF 1215	Transfer/Moved from BSEL in September 2020; Excessed 2024	Metabolomics (Young-Mo Kim)	Production	0	0	1	11	2020-09-23 12:48:22	1	\\\\proto-4\\	I:\\	XevoG2_01\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/XevoG2_01	\\\\adms.emsl.pnl.gov\\dmsarch\\XevoG2_01	0	0	1	3	1	f
 255	timsTOFFlex02	BrukerTOF_TDF	timsTOF_Flex	4863	5458	secfso	Active	EMSL 1444	Bruker timsTOF Flex with ESI source. Also has MALDI imaging capability; Owned by EBSD		Production	0	0	1	11	2024-07-03 13:46:33	1	\\\\proto-5\\	G:\\	timsTOFFlex02\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/timsTOFFlex02	\\\\agate.emsl.pnl.gov\\dmsarch\\timsTOFFlex02	0	0	1	3	1	t
 256	timsTOFFlex02_Imaging	timsTOF_MALDI_Imaging	MALDI_timsTOF_Imaging	4863	5424	secfso	Active	EMSL 1444	Bruker timsTOF Flex with MALDI imaging capability; Owned by EBSD		Production	0	0	1	11	2024-07-03 13:47:58	1	\\\\proto-9\\	H:\\	timsTOFFlex02_Imaging\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/timsTOFFlex02_Imaging	\\\\agate.emsl.pnl.gov\\dmsarch\\timsTOFFlex02_Imaging	0	0	1	3	1	t
-194	timsTOFScp01	BrukerTOF_TDF	timsTOF_SCP	4442	5467	secfso	Active	EMSL 1314	Bruker timsTOF for single cell proteomics; for MassIVE, use timsTOF SCP, MS:1003231; EBSD/EMSD owned		Research	0	0	1	11	2023-04-19 16:36:27	1	\\\\proto-4\\	I:\\	timsTOFScp01\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/timsTOFScp01	\\\\adms.emsl.pnl.gov\\dmsarch\\timsTOFScp01	0	0	1	3	1	t
+194	timsTOFScp01	BrukerTOF_TDF	timsTOF_SCP	4442	5467	secfso	Inactive	EMSL 1314	Bruker timsTOF for single cell proteomics; for MassIVE, use timsTOF SCP, MS:1003231; EBSD/EMSD owned. Disassembled in November 2026, then reconfigured as timsTOFUltra02		Research	0	0	1	11	2023-04-19 16:36:27	1	\\\\proto-4\\	I:\\	timsTOFScp01\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/timsTOFScp01	\\\\adms.emsl.pnl.gov\\dmsarch\\timsTOFScp01	0	0	1	3	1	t
+268	timsTOFUltra01	BrukerTOF_TDF	timsTOF_SCP	5472	2	secfso	Active	EMSL 1314	Bruker timsTOF for single cell proteomics; for MassIVE, use timsTOF SCP, MS:1003231; EBSD/EMSD owned		Research	0	0	1	11	2026-12-09 16:44:41.705976	1	\\\\proto-4\\	I:\\	timsTOFUltra01\\	pnl.gov	agate.emsl.pnl.gov	/archive/dmsarch/timsTOFUltra01	\\\\agate.emsl.pnl.gov\\dmsarch\\timsTOFUltra01	0	0	1	3	1	t
 \.
 
 

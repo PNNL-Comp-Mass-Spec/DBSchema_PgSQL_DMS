@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.7
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 19.0
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -30,7 +30,7 @@ COPY public.t_instrument_name_bkup (instrument_id, instrument, instrument_class,
 65	12T_FTICR_B	BrukerFT_BAF	EMSL_Bruker_FTMS	1397	4111	secfso	Inactive	EMSL 1621	12T FTICR with updated workstation; set to inactive in May 2022 when the 15T instrument (with MALDI and paracell analyzer) was moved to the 12T magnet due to 15T magnet problems and helium rationing; see 12T_FTICR_P & 12T_FTICR_P_Imaging	2010-07-09 00:00:00
 83	12T_FTICR_Imaging	BrukerMALDI_Imaging_V2	EMSL_MALDI_Imaging	1397	3762	secfso	Inactive	EMSL 1621	12T FTICR with MALDI imaging; was BrukerMALDI_Imaging prior to October 2012; switched to BrukerMALDI_Imaging_V2 with .D folders in 2012; superseded by 12T_FTICR_P_Imaging	2011-05-27 11:16:10
 186	12T_FTICR_P	BrukerFT_BAF	EMSL_Bruker_FTMS	4149	5429	secfso	Active	EMSL 1621	Bruker 12T FTICR with spectrometer from the 15T magnet (the 15T magnet was de-energized in spring 2022 due to magnet helium fill problems and helium shortage)	2022-04-21 15:05:49
-187	12T_FTICR_P_Imaging	BrukerMALDI_Imaging_V2	EMSL_MALDI_Imaging	4149	5468	secfso	Active	EMSL 1621	Bruker 12T FTICR with MALDI imaging capability (mass spectrometer was previously used with the 15T magnet)	2022-04-21 15:08:42
+187	12T_FTICR_P_Imaging	BrukerMALDI_Imaging_V2	EMSL_MALDI_Imaging	4149	5471	secfso	Active	EMSL 1621	Bruker 12T FTICR with MALDI imaging capability (mass spectrometer was previously used with the 15T magnet)	2022-04-21 15:08:42
 69	15T_FTICR	BrukerFT_BAF	EMSL_Bruker_FTMS	2710	4134	secfso	Inactive	EMSL 1621	Bruker Solarix 15T with dual ESI\\MALDI source; taken offline in May 2022 due to helium shortage	2010-09-27 11:48:52
 190	15T_FTICR_I	BrukerFT_BAF	EMSL_Bruker_FTMS	4295	5434	secfso	Active	EMSL 1621	Bruker Solarix 15T with an infinity cell	2022-11-02 11:33:18
 78	15T_FTICR_Imaging	BrukerMALDI_Imaging_V2	EMSL_MALDI_Imaging	2710	4135	secfso	Inactive	EMSL 1621	Bruker 15T FTICR with MALDI Imaging datasets; was BrukerMALDI_Imaging prior to October 2012; switched to BrukerMALDI_Imaging_V2 with .D folders in 2012; taken offline in May 2022 due to helium shortage	2011-01-24 11:37:50
@@ -248,7 +248,8 @@ COPY public.t_instrument_name_bkup (instrument_id, instrument, instrument_class,
 117	SLIM03_AgTOF06	IMS_Agilent_TOF_UIMF	SLIM	1467	3869	secfso	Inactive	EMSL 1526	IMS with SLIM; AgTOF06 has property tag WD59466	2014-04-07 10:56:27
 156	SLIM04_AgQTOF02	IMS_Agilent_TOF_UIMF	SLIM	2952	3524	secfso	Active	EMSL 1526	WD59517 for AgQTOF02	2019-01-03 18:19:18
 157	SLIM07_AgTOF08	IMS_Agilent_TOF_UIMF	SLIM	2953	4263	secfso	Active	EMSL 1422	WD56643 for AgTOF08; online, but not uploading data to DMS	2019-01-03 18:20:52
-264	SLIM08_AgQTOF10	Agilent_TOF_V2	SLIM	5293	5470	secfso	Active	EMSL 1426	SLIM with multilayer and ECD; changed instrument class from IMS_Agilent_TOF_UIMF to Agilent_TOF_V2 on 2026-11-04	2026-03-27 15:22:52.697484
+264	SLIM08_AgQTOF10	IMS_Agilent_TOF_UIMF	SLIM	5293	5470	secfso	Active	EMSL 1426	SLIM with multilayer and ECD; use for datasets where data was acquired as a .uimf file	2026-03-27 15:22:52.697484
+267	SLIM08_AgQTOF10_dotD	Agilent_TOF_V2	SLIM	5293	5470	secfso	Active	EMSL 1426	SLIM with multilayer and ECD; use for datasets where instrument operators converted a .uimf file to a .d directory	2026-11-05 18:49:14.287115
 198	SLIM09_QExactP06	LTQ_FT	SLIM	4499	4500	fso	Active	EMSL 1426	SLIM instrument connected to QExactP06, brought online in 2023	2023-08-23 16:15:45
 8	SW_TEST_FTICR	Finnigan_FTICR	Other	18	176	secfso	Inactive	n/a	FTICR TEST	2003-04-29 00:00:00
 7	SW_TEST_LCQ	Finnigan_Ion_Trap	LCQ	16	195	fso	Inactive	n/a	LCQ TEST	2003-04-29 00:00:00
@@ -286,6 +287,7 @@ COPY public.t_instrument_name_bkup (instrument_id, instrument, instrument_class,
 255	timsTOFFlex02	BrukerTOF_TDF	timsTOF_Flex	4863	5458	secfso	Active	EMSL 1444	Bruker timsTOF Flex with ESI source. Also has MALDI imaging capability; Owned by EBSD	2024-07-03 13:46:33
 256	timsTOFFlex02_Imaging	timsTOF_MALDI_Imaging	MALDI_timsTOF_Imaging	4863	5424	secfso	Active	EMSL 1444	Bruker timsTOF Flex with MALDI imaging capability; Owned by EBSD	2024-07-03 13:47:58
 194	timsTOFScp01	BrukerTOF_TDF	timsTOF_SCP	4442	5467	secfso	Active	EMSL 1314	Bruker timsTOF for single cell proteomics; for MassIVE, use timsTOF SCP, MS:1003231; EBSD/EMSD owned	2023-04-19 16:36:27
+268	timsTOFUltra02	BrukerTOF_TDF	timsTOF_SCP	2	2	secfso	Active	EMSL 1314	Bruker timsTOF for single cell proteomics; for MassIVE, use timsTOF SCP, MS:1003231; EBSD/EMSD owned	2026-12-09 16:44:41.705976
 \.
 
 

@@ -2,8 +2,8 @@
 -- PostgreSQL database dump
 --
 
--- Dumped from database version 18.4
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 18.7
+-- Dumped by pg_dump version 19.0
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -167,6 +167,7 @@ COPY public.t_user_operations_permissions (user_id, operation_id) FROM stdin;
 2385	35
 2386	32
 2387	32
+2387	35
 2390	25
 2391	32
 2392	25
@@ -500,6 +501,7 @@ COPY public.t_user_operations_permissions (user_id, operation_id) FROM stdin;
 3683	25
 3684	34
 3693	25
+3700	25
 \.
 
 
