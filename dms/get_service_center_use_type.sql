@@ -153,6 +153,8 @@ CREATE OR REPLACE FUNCTION public.get_service_center_use_type(_datasetname text,
 **                         - Treat Lipids and Metabolites as type 114, disabling types 111 (Lipids) and 112 (Metabolites)
 **          10/27/2026 mem - Use service type ID 110 for separation group/type 'ISO_HILIC_5min'
 **          11/23/2026 mem - Treat LC-Metabolomics separation group/types as type 114 (but only if they are not LC-Nano)
+**          12/12/2026 mem - Use Like when checking for an 'MRM' dataset type (to allow for matching 'MRM_Placeholder_Dataset')
+**          12/16/2026 mem - Ignore acquisition length when dataset type ends with '_PlaceholderDataset'
 **
 *****************************************************/
 DECLARE
@@ -343,7 +345,7 @@ BEGIN
     End If;
 
     -- Check for an MRM (aka SRM) dataset
-    If _datasetType = 'MRM' Then
+    If _datasetType LIKE 'MRM%' Then
         RETURN 101;       -- Peptides: Short standard MS
     End If;
 
@@ -353,7 +355,7 @@ BEGIN
     End If;
 
     -- Check for a GC dataset
-    If _datasetType LIKE '%GC%' OR _datasetType = 'EI-HMS' Then
+    If _datasetType LIKE '%GC%' OR _datasetType LIKE 'EI-HMS%' Then
         RETURN 113;       -- GC-MS
     End If;
 
@@ -393,12 +395,13 @@ BEGIN
     End If;
 
     -- Check for an undefined acquisition length
-    If _acqLengthMinutes <= 0 Then
+    If _acqLengthMinutes <= 0 AND Not _datasetType LIKE '%_PlaceholderDataset' Then
         RETURN 25;      -- Ambiguous
     End If;
 
     -- Check for short datasets
-    If _acqLengthMinutes <= 5 Then
+    -- Do not assign type 110 to Placeholder Datasets that have an acquisition length of 0 minutes
+    If _acqLengthMinutes <= 5 And Not (_acqLengthMinutes <= 0 AND _datasetType LIKE '%_PlaceholderDataset') Then
         RETURN 110;       -- Peptides: Screening MS
     End If;
 

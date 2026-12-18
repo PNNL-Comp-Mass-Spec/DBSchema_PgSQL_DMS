@@ -1,8 +1,8 @@
 --
--- Name: add_update_dataset(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, integer, text, text, text, boolean, text, text, boolean, text, text); Type: PROCEDURE; Schema: public; Owner: d3l243
+-- Name: add_update_dataset(text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, integer, text, text, text, boolean, boolean, text, text, boolean, text, text); Type: PROCEDURE; Schema: public; Owner: d3l243
 --
 
-CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text DEFAULT 'na'::text, IN _wellnumber text DEFAULT 'na'::text, IN _secsep text DEFAULT 'na'::text, IN _internalstandards text DEFAULT 'none'::text, IN _comment text DEFAULT ''::text, IN _rating text DEFAULT 'Unknown'::text, IN _lccartname text DEFAULT ''::text, IN _eusproposalid text DEFAULT 'na'::text, IN _eususagetype text DEFAULT ''::text, IN _eususerslist text DEFAULT ''::text, IN _requestid integer DEFAULT 0, IN _workpackage text DEFAULT 'none'::text, IN _mode text DEFAULT 'add'::text, IN _callinguser text DEFAULT ''::text, IN _aggregationjobdataset boolean DEFAULT false, IN _capturesubfolder text DEFAULT ''::text, IN _lccartconfig text DEFAULT ''::text, IN _logdebugmessages boolean DEFAULT false, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
+CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text DEFAULT 'na'::text, IN _wellnumber text DEFAULT 'na'::text, IN _secsep text DEFAULT 'na'::text, IN _internalstandards text DEFAULT 'none'::text, IN _comment text DEFAULT ''::text, IN _rating text DEFAULT 'Unknown'::text, IN _lccartname text DEFAULT ''::text, IN _eusproposalid text DEFAULT 'na'::text, IN _eususagetype text DEFAULT ''::text, IN _eususerslist text DEFAULT ''::text, IN _requestid integer DEFAULT 0, IN _workpackage text DEFAULT 'none'::text, IN _mode text DEFAULT 'add'::text, IN _callinguser text DEFAULT ''::text, IN _aggregationjobdataset boolean DEFAULT false, IN _placeholderdataset boolean DEFAULT false, IN _capturesubfolder text DEFAULT ''::text, IN _lccartconfig text DEFAULT ''::text, IN _logdebugmessages boolean DEFAULT false, INOUT _message text DEFAULT ''::text, INOUT _returncode text DEFAULT ''::text)
     LANGUAGE plpgsql
     AS $$
 /****************************************************
@@ -36,6 +36,7 @@ CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _
 **    _mode                     Can be 'add', 'update', 'bad', 'check_update', 'check_add', 'add_dataset_create_task' (deprecated: 'add_trigger')
 **    _callingUser              Username of the calling user
 **    _aggregationJobDataset    Set to true when creating an in-silico dataset to associate with an aggregation job
+**    _placeholderDataset       Set to true when creating an in-silico dataset to associate with a placeholder dataset (a dataset that does not have actual instrument data or a dataset directory)
 **    _captureSubfolder         Only used when _mode is 'add' or 'bad'
 **    _lcCartConfig             LC cart config
 **    _logDebugMessages         When true, log debug messages; will also show additional messages using RAISE INFO
@@ -84,7 +85,7 @@ CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _
 **          12/12/2011 mem - Updated call to Validate_EUS_Usage to treat _eusUsageType as an input/output parameter
 **          12/14/2011 mem - Now passing _callingUser to Add_Update_Requested_Run and Consume_Scheduled_Run
 **          12/19/2011 mem - Now auto-replacing &quot; with a double-quotation mark in _comment
-**          01/11/2012 mem - Added parameter _aggregationJobDataset
+**          01/11/2012 mem - Add parameter _aggregationJobDataset
 **          02/29/2012 mem - Now auto-updating the _eus parameters if null
 **                         - Now raising an error if other key parameters are null/empty
 **          09/12/2012 mem - Now auto-changing HMS-HMSn to IMS-HMS-HMSn for IMS datasets
@@ -167,6 +168,8 @@ CREATE OR REPLACE PROCEDURE public.add_update_dataset(IN _datasetname text, IN _
 **          07/19/2025 mem - Raise an exception if _mode is undefined or unsupported
 **          10/01/2025 mem - Force dataset rating to be 'Unreviewed' when adding a non-QC dataset on a service center instrument
 **          11/05/2026 mem - Fix bug that included dataset type instead of dataset name in the error message
+**          12/11/2026 mem - Add parameter _placeholderDataset
+**          12/16/2026 mem - When _logDebugMessages is true, show debug messages using RAISE INFO
 **
 *****************************************************/
 DECLARE
@@ -375,6 +378,7 @@ BEGIN
 
         _requestID             := Coalesce(_requestID, 0);
         _aggregationJobDataset := Coalesce(_aggregationJobDataset, false);
+        _placeholderDataset    := Coalesce(_placeholderDataset, false);
         _captureSubfolder      := Trim(Coalesce(_captureSubfolder, ''));
         _lcCartConfig          := Trim(Coalesce(_lcCartConfig, ''));
         _logDebugMessages      := Coalesce(_logDebugMessages, false);
@@ -400,6 +404,7 @@ BEGIN
 
         If _logDebugMessages Then
             _debugMsg := format('_mode=%s, _dataset=%s, _requestID=%s, _callingUser=%s', _mode, _datasetName, _requestID, _callingUser);
+            RAISE INFO '%', _debugMsg;
             CALL post_log_entry ('Debug', _debugMsg, 'Add_Update_Dataset');
         End If;
 
@@ -421,7 +426,11 @@ BEGIN
             RAISE EXCEPTION '%', _msg;
         End If;
 
-        If Not _aggregationJobDataset And (_datasetName::citext SIMILAR TO '%[.]raw' Or _datasetName::citext SIMILAR TO '%[.]wiff' Or _datasetName::citext SIMILAR TO '%[.]d') Then
+        If Not _aggregationJobDataset And Not _placeholderDataset And
+           (_datasetName::citext SIMILAR TO '%[.]raw' Or
+            _datasetName::citext SIMILAR TO '%[.]wiff' Or
+            _datasetName::citext SIMILAR TO '%[.]d'
+           ) Then
             RAISE EXCEPTION 'Dataset name may not end in .raw, .wiff, or .d';
         End If;
 
@@ -695,6 +704,7 @@ BEGIN
 
         If _logDebugMessages Then
             _debugMsg := format('Call Validate_Instrument_Group_and_Dataset_Type with type = %s and group = %s', _msType, _instrumentGroup);
+            RAISE INFO '%', _debugMsg;
             CALL post_log_entry ('Debug', _debugMsg, 'Add_Update_Dataset');
         End If;
 
@@ -709,6 +719,7 @@ BEGIN
 
             If _logDebugMessages Then
                 _debugMsg := 'Dataset type is not valid for this instrument group, however, _mode is ''add'', so auto-update _msType';
+                RAISE INFO '%', _debugMsg;
                 CALL post_log_entry ('Debug', _debugMsg, 'Add_Update_Dataset');
             End If;
 
@@ -787,6 +798,7 @@ BEGIN
 
         If _logDebugMessages Then
             _debugMsg := format('Query get_user_id with _operatorUsername = %s', _operatorUsername);
+            RAISE INFO '%', _debugMsg;
             CALL post_log_entry ('Debug', _debugMsg, 'Add_Update_Dataset');
         End If;
 
@@ -806,6 +818,7 @@ BEGIN
 
             If _logDebugMessages Then
                 _debugMsg := format('Call auto_resolve_name_to_username with _operatorUsername = %s', _operatorUsername);
+                RAISE INFO '%', _debugMsg;
                 CALL post_log_entry ('Debug', _debugMsg, 'Add_Update_Dataset');
             End If;
 
@@ -852,6 +865,7 @@ BEGIN
                 _eusUsersList := '';
 
                 If _logDebugMessages Then
+                    RAISE INFO '%', _debugMsg;
                     CALL post_log_entry ('Debug', _warning, 'Add_Update_Dataset');
                 End If;
             End If;
@@ -1145,10 +1159,10 @@ BEGIN
 
             BEGIN
 
-                If Coalesce(_aggregationJobDataset, false) Then
-                    _newDatasetStateID := 3;
+                If Coalesce(_aggregationJobDataset, false) Or Coalesce(_placeholderDataset, false) Then
+                    _newDatasetStateID := 3;    -- Complete
                 Else
-                    _newDatasetStateID := 1;
+                    _newDatasetStateID := 1;    -- New
                 End If;
 
                 If _logDebugMessages Then
@@ -1695,11 +1709,11 @@ END
 $$;
 
 
-ALTER PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
+ALTER PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _placeholderdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text) OWNER TO d3l243;
 
 --
--- Name: PROCEDURE add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: public; Owner: d3l243
+-- Name: PROCEDURE add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _placeholderdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text); Type: COMMENT; Schema: public; Owner: d3l243
 --
 
-COMMENT ON PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text) IS 'AddUpdateDataset';
+COMMENT ON PROCEDURE public.add_update_dataset(IN _datasetname text, IN _experimentname text, IN _operatorusername text, IN _instrumentname text, IN _mstype text, IN _lccolumnname text, IN _wellplatename text, IN _wellnumber text, IN _secsep text, IN _internalstandards text, IN _comment text, IN _rating text, IN _lccartname text, IN _eusproposalid text, IN _eususagetype text, IN _eususerslist text, IN _requestid integer, IN _workpackage text, IN _mode text, IN _callinguser text, IN _aggregationjobdataset boolean, IN _placeholderdataset boolean, IN _capturesubfolder text, IN _lccartconfig text, IN _logdebugmessages boolean, INOUT _message text, INOUT _returncode text) IS 'AddUpdateDataset';
 

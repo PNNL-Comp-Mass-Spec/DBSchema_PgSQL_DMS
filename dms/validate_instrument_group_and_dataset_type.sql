@@ -27,11 +27,13 @@ CREATE OR REPLACE PROCEDURE public.validate_instrument_group_and_dataset_type(IN
 **          09/07/2023 mem - Ported to PostgreSQL
 **          09/08/2023 mem - Adjust capitalization of keywords
 **          01/03/2024 mem - Update warning message
+**          12/16/2026 mem - When verifying that the dataset type is allowed for the given instrument group, remove'_PlaceholderDataset' from dataset type  if present
 **
 *****************************************************/
 DECLARE
     _allowedDatasetTypes text;
     _instrumentGroupMatch text;
+    _datasetTypeForInstGroupValidation citext;
 BEGIN
     _message := '';
     _returnCode := '';
@@ -45,8 +47,7 @@ BEGIN
     _datasetTypeID   := 0;
 
     ---------------------------------------------------
-    -- Verify that dataset type is valid
-    -- and get its id number
+    -- Verify that dataset type is valid and get its id number
     ---------------------------------------------------
 
     _datasetTypeID := public.get_dataset_type_id(_datasetType);
@@ -86,26 +87,29 @@ BEGIN
             _instrumentGroup := _instrumentGroupMatch;
         End If;
 
+        If _datasetType LIKE '%_PlaceholderDataset' Then
+            _datasetTypeForInstGroupValidation := Left(_datasetType, Length(_datasetType) - Length('_PlaceholderDataset'));
+        Else
+            _datasetTypeForInstGroupValidation := _datasetType;
+        End If;
+
         If Not Exists (SELECT instrument_group
                        FROM t_instrument_group_allowed_ds_type
                        WHERE instrument_group = _instrumentGroup::citext AND
-                             dataset_type = _datasetType::citext
-                      ) Then
-
+                             dataset_type = _datasetTypeForInstGroupValidation)
+        Then
             SELECT string_agg(dataset_type, ', ' ORDER BY dataset_type)
             INTO _allowedDatasetTypes
             FROM t_instrument_group_allowed_ds_type
             WHERE instrument_group = _instrumentGroup::citext;
 
             _message := format('Dataset type "%s" is invalid for instrument group "%s"; valid types are "%s"',
-                                _datasetType, _instrumentGroup, Coalesce(_allowedDatasetTypes, '??'));
+                               _datasetTypeForInstGroupValidation, _instrumentGroup, Coalesce(_allowedDatasetTypes, '??'));
 
             _returnCode := 'U5014';
             RETURN;
         End If;
-
     End If;
-
 END
 $$;
 
